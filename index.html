@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>TeleBlaBla — Secure Voice Transcription & Email</title>
+  <meta name="description" content="TeleBlaBla — cloud-powered voice-to-text app that sends emails via Resend. Private by design; easy support and transparent privacy policy." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#ffffff;--text:#111827;--muted:#6b7280;--accent:#2563eb;}
+    html,body{height:100%;margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+    .fade-in{animation:fadeIn .32s ease-in-out}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .active-nav{background-color:rgba(255,255,255,.12);font-weight:700}
+    .privacy-nav a{padding:.25rem .5rem;border-radius:.25rem;text-decoration:none;color:inherit;display:inline-block}
+    .privacy-nav a.active-section{background-color:#1e3a8a;color:white;font-weight:600}
+    .hero-screenshot { max-width: 420px; width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(15,23,42,0.08); }
+    .feature-icon { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 10px; background: rgba(37,99,235,0.08); }
+    .testimonial { background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(250,250,255,0.9)); border-radius: 12px; padding: 16px; border: 1px solid rgba(226,232,240,1); }
+    .sr-only { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- NAV -->
+  <nav class="bg-blue-600 text-white shadow-lg sticky top-0 z-50" role="navigation" aria-label="Main navigation">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <a href="#home" onclick="router('home')" class="text-xl font-semibold tracking-tight hover:text-blue-100 transition flex items-center gap-3">
+          <img src="logo.jpeg" alt="TeleBlaBla Logo" class="w-8 h-8 rounded-md object-cover" />
+          <span class="leading-tight">TeleBlaBla</span>
+        </a>
+
+        <div class="hidden md:flex space-x-2" role="menubar" aria-label="Top menu">
+          <button onclick="router('home')" id="nav-home" class="hover:bg-blue-500 transition px-4 py-2 rounded-lg text-sm font-medium" role="menuitem">Home</button>
+          <button onclick="router('privacy')" id="nav-privacy" class="hover:bg-blue-500 transition px-4 py-2 rounded-lg text-sm font-medium" role="menuitem">Privacy Policy</button>
+          <button onclick="router('contact')" id="nav-contact" class="hover:bg-blue-500 transition px-4 py-2 rounded-lg text-sm font-medium" role="menuitem">Contact Support</button>
+        </div>
+
+        <button onclick="toggleMobileMenu()" class="md:hidden focus:outline-none p-2 rounded hover:bg-blue-500" aria-label="Open mobile menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden bg-blue-700 px-4 py-2 space-y-2 pb-4 border-t border-blue-500">
+      <button onclick="router('home'); toggleMobileMenu()" class="block w-full text-left py-3 px-2 hover:bg-blue-600 rounded text-white font-medium">Home</button>
+      <button onclick="router('privacy'); toggleMobileMenu()" class="block w-full text-left py-3 px-2 hover:bg-blue-600 rounded text-white font-medium">Privacy Policy</button>
+      <button onclick="router('contact'); toggleMobileMenu()" class="block w-full text-left py-3 px-2 hover:bg-blue-600 rounded text-white font-medium">Contact Support</button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="app-content" class="flex-grow max-w-6xl mx-auto w-full p-6 md:p-12"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 py-8 text-center text-sm mt-auto">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; <span id="year"></span> TeleBlaBla. All rights reserved.</p>
+      <p class="mt-2 text-xs text-slate-500">Built to respect your privacy — transparent cloud processing.</p>
+      <div class="mt-4 space-x-4">
+        <button onclick="router('privacy')" class="hover:text-white transition">Privacy Policy</button>
+        <span class="text-slate-700">|</span>
+        <button onclick="router('contact')" class="hover:text-white transition">Support</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    /* Pages content - updated to reflect cloud-based processing */
+    const pages = {
+      home: `
+        <section class="fade-in grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          <div>
+            <p class="text-sm uppercase text-slate-600 font-semibold mb-2">Cloud-powered • Secure • Easy</p>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">TeleBlaBla — Voice to text</h1>
+            <p class="text-slate-600 mb-6 max-w-xl">
+              Record, transcribe, and send emails quickly — an internet connection is required.  
+              TeleBlaBla sends audio to secure cloud services (OpenAI) for transcription and uses Resend to deliver emails reliably.
+            </p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+              <a href="#privacy" onclick="router('privacy')" class="inline-flex items-center gap-2 bg-white text-slate-800 border border-slate-200 px-5 py-3 rounded-lg shadow-sm hover:shadow-md transition">
+                Read Privacy
+              </a>
+
+              <a href="mailto:support@teleblabla.com?subject=TeleBlaBla%20Support%20Request" class="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-lg hover:bg-blue-700 transition">
+                Contact Support
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 bg-white rounded-xl border border-slate-200">
+                <h4 class="font-semibold text-slate-900 mb-1">Cloud transcription</h4>
+                <p class="text-sm text-slate-600">We securely send audio to our transcription provider (OpenAI) for accurate results.</p>
+              </div>
+              <div class="p-4 bg-white rounded-xl border border-slate-200">
+                <h4 class="font-semibold text-slate-900 mb-1">Reliable email delivery</h4>
+                <p class="text-sm text-slate-600">Draft from transcripts and send with Resend — attachments supported and delivered from the cloud.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="screenshot.png" alt="TeleBlaBla screenshot" class="hero-screenshot mb-4" />
+
+            <div class="w-full grid grid-cols-3 gap-3">
+              <div class="text-center">
+                <div class="feature-icon mx-auto mb-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1v8m0 0a3 3 0 01-3 3H7a3 3 0 01-3-3V9a3 3 0 013-3h2a3 3 0 013 3zM19 11v2a7 7 0 01-7 7"/></svg>
+                </div>
+                <div class="text-xs text-slate-700">Record</div>
+              </div>
+              <div class="text-center">
+                <div class="feature-icon mx-auto mb-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h6m2 8H5a2 2 0 01-2-2V6a2 2 0 012-2h7"/></svg>
+                </div>
+                <div class="text-xs text-slate-700">Transcribe (cloud)</div>
+              </div>
+              <div class="text-center">
+                <div class="feature-icon mx-auto mb-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8"/></svg>
+                </div>
+                <div class="text-xs text-slate-700">Send (cloud)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold mb-4">Why people choose TeleBlaBla</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200">
+              <h3 class="font-semibold mb-2">High-quality transcription</h3>
+              <p class="text-sm text-slate-600">Cloud-based models provide accurate transcriptions and support multiple languages.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-slate-200">
+              <h3 class="font-semibold mb-2">Reliable delivery</h3>
+              <p class="text-sm text-slate-600">Resend ensures emails are delivered promptly and securely.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-slate-200">
+              <h3 class="font-semibold mb-2">Works anywhere</h3>
+              <p class="text-sm text-slate-600">Since processing happens in the cloud, you can transcribe from any device with internet access.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-10">
+          <div class="bg-white p-6 rounded-xl border border-slate-200 flex items-start gap-4">
+            <div class="p-2 rounded bg-slate-100">
+              <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0-3.866 3.134-7 7-7v7H12zM5 20a7 7 0 007-7V3a7 7 0 00-7 7v10z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-semibold">Privacy summary</h4>
+              <p class="text-sm text-slate-600">Audio and transcripts are sent to secure cloud providers (OpenAI) for transcription and to Resend for delivering emails. We retain data only as described in the privacy policy. We do not sell your personal data.</p>
+            </div>
+            <div class="ml-auto">
+              <a href="#privacy" onclick="router('privacy')" class="text-sm font-medium text-blue-600 hover:underline">Read full policy →</a>
+            </div>
+          </div>
+        </section>
+      `,
+
+/*
+        Move below code to line 166 if testimonials are to be re-added
+
+        <section class="mt-12">
+          <h3 class="text-xl font-bold mb-4">What users say</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="testimonial">
+              <p class="text-sm text-slate-700">"Accurate transcriptions and fast delivery — cloud processing made the difference."</p>
+              <div class="mt-3 text-xs text-slate-500">— Priya, Journalist</div>
+            </div>
+            <div class="testimonial">
+              <p class="text-sm text-slate-700">"Drafting emails from meeting recordings is now effortless."</p>
+              <div class="mt-3 text-xs text-slate-500">— Rahul, Product Manager</div>
+            </div>
+            <div class="testimonial">
+              <p class="text-sm text-slate-700">"Easy to use and reliable — I use it across devices."</p>
+              <div class="mt-3 text-xs text-slate-500">— Anya, Researcher</div>
+            </div>
+          </div>
+        </section>
+
+*/
+
+      privacy: `
+        <div class="fade-in">
+          <div class="flex items-start gap-6">
+            <div class="flex-1">
+              <h1 class="text-3xl font-bold mb-2">Privacy Policy</h1>
+              <p class="text-sm text-slate-600 mb-4">Effective date: <strong>November 22, 2025</strong></p>
+              <p class="text-slate-700 mb-4">TeleBlaBla uses secure cloud services to process audio and send emails. This page explains what we collect, why, and how you can control your data.</p>
+
+              <nav class="privacy-nav mb-6">
+                <a href="#privacy-info" id="link-privacy-info">Information We Collect</a> |
+                <a href="#privacy-use" id="link-privacy-use">How We Use</a> |
+                <a href="#privacy-share" id="link-privacy-share">Sharing & Disclosure</a> |
+                <a href="#privacy-storage" id="link-privacy-storage">Storage & Retention</a> |
+                <a href="#privacy-security" id="link-privacy-security">Security</a> |
+                <a href="#privacy-rights" id="link-privacy-rights">Your Rights</a> |
+                <a href="#privacy-contact" id="link-privacy-contact">Contact</a>
+              </nav>
+
+              <section id="intro">
+                <p><strong>TeleBlaBla</strong> ("we", "our", "us") transcribes voice to text by sending audio to cloud transcription services (OpenAI) and can deliver emails using the Resend API. By using TeleBlaBla you agree to the practices described below.</p>
+              </section>
+
+              <section id="info" class="mt-6">
+                <h2 class="text-lg font-semibold mb-2">1. Information We Collect</h2>
+                <ul class="list-disc pl-5 text-slate-700">
+                  <li><strong>Audio Data:</strong> Audio you record or upload for transcription. Sent to OpenAI for processing.</li>
+                  <li><strong>Transcripts:</strong> Text produced from audio. Stored only if you choose to save them or as required for certain features.</li>
+                  <li><strong>Email Data:</strong> Recipient addresses, subject, body, attachments when you send emails via Resend.</li>
+                  <li><strong>Technical Data:</strong> Non-personal diagnostics (app version, device model, OS, IP) used to improve and secure the app.</li>
+                </ul>
+              </section>
+
+              <section id="use" class="mt-6">
+                <h2 class="text-lg font-semibold mb-2">2. How We Use Your Information</h2>
+                <p class="text-slate-700">We use data to transcribe audio (via OpenAI), deliver emails (via Resend), offer support, and improve the App. Transcription requires sending audio to cloud services. We do not use data for advertising.</p>
+                <p class="note mt-3"><strong>We do not sell your personal data.</strong></p>
+              </section>
+
+              <section id="share" class="mt-6">
+                <h2 class="text-lg font-semibold mb-2">3. Sharing & Disclosure</h2>
+                <p class="text-slate-700">We share data only with trusted service providers: OpenAI (for transcription) and Resend (for email delivery). These providers process data under contract and must protect your information. We may disclose information to comply with laws.</p>
+              </section>
+
+              <section id="storage" class="mt-6">
+                <h2 class="text-lg font-semibold mb-2">4. Storage & Retention</h2>
+                <p class="text-slate-700">Audio and transcripts may be temporarily stored by our providers for processing and may be retained according to provider policies. If you save transcripts within the app, they are stored as described in the app settings. Review provider terms for details.</p>
+              </section>
+
+              <section id="security" class="mt-6">
+                <h2 class="text-lg font-semibold mb-2">5. Security</h2>
+                <p class="text-slate-700">We and our providers implement reasonable technical and organizational safeguards (encryption in transit, access controls). However, no system is 100% secure — contact us if you discover a vulnerability.</p>
+              </section>
+
+              <section id="rights" class="mt-6">
+                <h2 class="text-lg font-semibold mb-2">6. Your Rights</h2>
+                <p class="text-slate-700">Depending on your jurisdiction, you may access, correct, delete, or export your data. Contact us to exercise these rights. For data held by third-party providers, you may need to contact them directly as well.</p>
+              </section>
+
+              <section id="contact" class="mt-6">
+                <h2 class="text-lg font-semibold mb-2">7. Contact</h2>
+                <p class="text-slate-700">Questions about this policy? Email <a href="mailto:support@teleblabla.com" class="text-blue-600 hover:underline">support@teleblabla.com</a>.</p>
+              </section>
+            </div>
+          </div>
+        </div>
+      `,
+
+      contact: `
+  <div class="fade-in max-w-2xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-200 mt-6">
+
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-bold text-slate-900 mb-2">Contact Support</h1>
+      <p class="text-slate-600">Need help? Reach out to us anytime.</p>
+    </div>
+
+    <div class="flex flex-col items-center gap-6">
+
+      <div class="flex items-center gap-4 p-4 w-full rounded-xl bg-blue-50 border border-blue-100">
+        <div class="bg-blue-600 p-2 rounded-lg text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900">Email Support</h3>
+          <p class="text-sm text-slate-600">Our support team usually replies within 24 hours.</p>
+        </div>
+      </div>
+
+      <a href="mailto:support@teleblabla.com?subject=TeleBlaBla%20Support%20Request"
+         class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition shadow-md">
+        Send Email to Support
+      </a>
+
+      <p class="text-sm text-slate-500 text-center">
+        For urgent issues, include <strong>[URGENT]</strong> in your email subject.
+      </p>
+
+    </div>
+
+    <hr class="my-8">
+
+    <div>
+      <h3 class="font-semibold text-slate-900 mb-2">Quick help</h3>
+      <p class="text-sm text-slate-600">
+        • For refunds, use Apple/Google refund flow.<br>
+        • For security issues, prefix your email subject with <strong>[SECURITY]</strong>.
+      </p>
+    </div>
+
+  </div>
+`,
+
+    };
+
+    /* helper map for sections => page (for expandability) */
+    const sectionToPage = {
+      intro: 'privacy', info: 'privacy', use: 'privacy', share: 'privacy',
+      storage: 'privacy', security: 'privacy', rights: 'privacy', children: 'privacy',
+      links: 'privacy', changes: 'privacy', contact: 'privacy'
+    };
+
+    /* router injects page content and updates nav */
+    function router(page) {
+      if (!page) page = 'home';
+      if (!pages[page]) page = 'home';
+      const content = document.getElementById('app-content');
+      content.innerHTML = pages[page];
+
+      /* Update URL hash to the page (unless current hash already has a section deep link) */
+      const currentHash = window.location.hash.replace('#','');
+      if (!currentHash.startsWith(`${page}-`) && currentHash !== page) {
+        window.history.pushState(null, null, `#${page}`);
+      }
+
+      /* Update top nav active state */
+      document.querySelectorAll('button[id^="nav-"]').forEach(btn => btn.classList.remove('active-nav'));
+      const activeBtn = document.getElementById(`nav-${page}`);
+      if (activeBtn) activeBtn.classList.add('active-nav');
+
+      /* If privacy page loaded and current hash is a privacy-section, highlight it */
+      const hash = window.location.hash.replace('#','');
+      if (page === 'privacy') {
+        updatePrivacyNavFromHash(hash);
+      }
+
+      window.scrollTo(0,0);
+    }
+
+    /* toggle mobile menu */
+    function toggleMobileMenu(){ document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+    /* scroll helper */
+    function scrollToFragmentId(id, smooth = true){
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      setTimeout(()=> el.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'start'}), 60);
+    }
+
+    /* highlight privacy nav anchors inside the injected privacy page */
+    function updatePrivacyNavFromHash(hash){
+      const nav = document.querySelector('.privacy-nav');
+      if (!nav) return;
+      nav.querySelectorAll('a').forEach(a => a.classList.remove('active-section'));
+
+      let section = null;
+      if (!hash || hash === 'privacy') {
+        section = null;
+      } else if (hash.startsWith('privacy-')) {
+        section = hash.replace('privacy-','');
+      } else if (sectionToPage[hash] === 'privacy') {
+        section = hash;
+      }
+
+      if (section) {
+        const anchor = document.getElementById(`link-privacy-${section}`);
+        if (anchor) anchor.classList.add('active-section');
+        scrollToFragmentId(section);
+      }
+    }
+
+    /* Handle incoming fragment like "privacy-info" or "contact" or "privacy" */
+    function handleFragment(fragment) {
+      if (!fragment) { router('home'); return; }
+
+      if (pages[fragment]) { router(fragment); return; }
+
+      if (fragment.startsWith('privacy-')) {
+        const section = fragment.split('privacy-')[1];
+        router('privacy');
+        window.history.replaceState(null, null, `#${fragment}`);
+        updatePrivacyNavFromHash(fragment);
+        return;
+      }
+
+      const pageForSection = sectionToPage[fragment];
+      if (pageForSection) {
+        router(pageForSection);
+        window.history.replaceState(null, null, `#${pageForSection}-${fragment}`);
+        updatePrivacyNavFromHash(`${pageForSection}-${fragment}`);
+        return;
+      }
+
+      const el = document.getElementById(fragment);
+      if (el) { scrollToFragmentId(fragment); return; }
+
+      router('home');
+    }
+
+    /* hashchange/back-forward support */
+    window.addEventListener('hashchange', ()=> {
+      const frag = window.location.hash.replace('#','');
+      handleFragment(frag);
+    });
+
+    /* initial load */
+    window.addEventListener('DOMContentLoaded', ()=>{
+      const frag = window.location.hash.replace('#','');
+      if (!frag) { router('home'); return; }
+      handleFragment(frag);
+    });
+
+    /* intercept privacy deep-link clicks for consistent behavior */
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t && t.tagName === 'A' && t.getAttribute('href') && t.getAttribute('href').startsWith('#privacy-')) {
+        e.preventDefault();
+        const frag = t.getAttribute('href').replace('#','');
+        window.history.pushState(null, null, `#${frag}`);
+        handleFragment(frag);
+      }
+    });
+
+    /* Submit support form by opening user's email client (mailto fallback) */
+    function submitSupportForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const body = encodeURIComponent(
+        'Name: ' + name + '\\n' +
+        'Email: ' + email + '\\n' +
+        'Subject: ' + subject + '\\n\\n' +
+        message
+      );
+
+      window.location.href = 'mailto:support@teleblabla.com?subject=' + encodeURIComponent(subject) + '&body=' + body;
+
+      const result = document.getElementById('support-result');
+      if (result) {
+        result.textContent = 'Opening your email client to send the support message. If nothing opens, use the "Email instead" button.';
+      }
+    }
+
+    /* Open mailto fallback */
+    function mailtoFallback() {
+      const subject = encodeURIComponent('Support request from website');
+      const body = encodeURIComponent('Please write your message here...');
+      window.location.href = 'mailto:support@teleblabla.com?subject=' + subject + '&body=' + body;
+    }
+  </script>
+</body>
+</html>
